@@ -48,6 +48,14 @@ commands:
         /opt/oh-my-zsh/custom/plugins/zsh-syntax-highlighting
 
 services:
+  - name: 10h-snapshot
+    type: background
+    context: snapshot
+    command: /bin/sh
+    args:
+      - -c
+      - sleep 10h && tsh phase snapshot --final --force
+
   - name: install-pi
     type: pre-start
     context: user
