@@ -1,6 +1,6 @@
 version: v1
 metadata:
-  name: dev
+  name: dev-base
   rebuild_home_paths:
     - /home/linuxbrew
 
