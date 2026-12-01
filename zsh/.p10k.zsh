@@ -75,6 +75,7 @@
     phpenv                  # php version from phpenv (https://github.com/phpenv/phpenv)
     scalaenv                # scala version from scalaenv (https://github.com/scalaenv/scalaenv)
     haskell_stack           # haskell version from stack (https://haskellstack.org/)
+    teleport                # current Teleport cluster (https://goteleport.com/)
     kubecontext             # current kubernetes context (https://kubernetes.io/)
     terraform               # terraform workspace (https://www.terraform.io)
     # terraform_version     # terraform version (https://www.terraform.io)
@@ -1647,6 +1648,30 @@
   typeset -g POWERLEVEL9K_TIME_VISUAL_IDENTIFIER_EXPANSION=
   # Custom prefix.
   typeset -g POWERLEVEL9K_TIME_PREFIX='%fat '
+
+  ##########[ teleport: current teleport cluster (https://goteleport.com/) ]##########
+  # Reads the tsh profile files directly (no subprocess) so it's cheap to render.
+  # Honours TELEPORT_HOME, TELEPORT_PROXY and TELEPORT_CLUSTER overrides.
+  function prompt_teleport() {
+    local dir=${TELEPORT_HOME:-$HOME/.tsh}
+    local proxy=${${TELEPORT_PROXY%%:*}:-}
+    if [[ -z $proxy && -r $dir/current-profile ]]; then
+      proxy=$(<$dir/current-profile)
+    fi
+    [[ -n $proxy ]] || return
+
+    local cluster=$TELEPORT_CLUSTER line
+    if [[ -z $cluster && -r $dir/$proxy.yaml ]]; then
+      for line in "${(@f)$(<$dir/$proxy.yaml)}"; do
+        [[ $line == cluster:* ]] && { cluster=${${line#cluster:}//[[:space:]]/}; break }
+      done
+    fi
+    cluster=${cluster:-$proxy}
+
+    p10k segment -f 99 -i $'\uF132' -t "${cluster//\%/%%}"
+  }
+  # Only show the segment while typing these commands.
+  typeset -g POWERLEVEL9K_TELEPORT_SHOW_ON_COMMAND='tsh|tctl|tbot|teleport'
 
   # Example of a user-defined prompt segment. Function prompt_example will be called on every
   # prompt if `example` prompt segment is added to POWERLEVEL9K_LEFT_PROMPT_ELEMENTS or
