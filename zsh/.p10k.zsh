@@ -1670,8 +1670,8 @@
 
     p10k segment -f 99 -i $'\uF132' -t "${cluster//\%/%%}"
   }
-  # Only show the segment while typing these commands.
-  typeset -g POWERLEVEL9K_TELEPORT_SHOW_ON_COMMAND='tsh|tctl|tbot|teleport'
+  # Show whenever a Teleport profile or environment override is available.
+  typeset -g POWERLEVEL9K_TELEPORT_SHOW_ON_COMMAND=''
 
   # Example of a user-defined prompt segment. Function prompt_example will be called on every
   # prompt if `example` prompt segment is added to POWERLEVEL9K_LEFT_PROMPT_ELEMENTS or
