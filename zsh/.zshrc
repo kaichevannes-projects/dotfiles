@@ -140,5 +140,9 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export DOCKER_CLI_HINTS=false
 export XDG_CONFIG_HOME="$HOME/.config"
 
+# Keep terminal tsh profiles separate from Teleport Connect.
+# Preserve an explicit override (for example, in a Beam environment).
+export TELEPORT_HOME="${TELEPORT_HOME:-$HOME/.tsh-terminal}"
+
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
