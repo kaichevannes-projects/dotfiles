@@ -6,4 +6,5 @@ font-size = 28
 background-opacity = 0.95
 background-blur = true
 
-confirm-close-surface = false
+confirm-close-surface = true
+term = xterm-256color
