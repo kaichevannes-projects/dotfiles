@@ -48,6 +48,7 @@ vim.o.autoindent = true
 vim.o.signcolumn = "yes"
 vim.o.updatetime = 250
 vim.o.termguicolors = true
+vim.o.completeopt = "menu,menuone,noselect,popup"
 
 vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
