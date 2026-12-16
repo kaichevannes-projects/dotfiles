@@ -11,6 +11,7 @@ local parsers = {
 	"diff",
 	"go",
 	"gomod",
+	"gosum",
 	"gowork",
 	"gotmpl",
 	"helm",
@@ -134,6 +135,7 @@ vim.api.nvim_create_autocmd("TermClose", {
 })
 require("conform").setup({
 	formatters_by_ft = {
+		go = { "gofmt" },
 		json = { "jq" },
 		python = { "ruff_format" },
 		lua = { "stylua" },
