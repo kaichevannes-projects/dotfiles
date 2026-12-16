@@ -23,6 +23,16 @@ local parsers = {
 	"yaml",
 }
 
+vim.filetype.add({
+	pattern = {
+		[".*%.json%.tftpl"] = "json",
+	},
+})
+
+-- Use the terminal clipboard in this remote environment.
+vim.g.clipboard = "osc52"
+vim.opt.clipboard = "unnamedplus"
+
 vim.g.mapleader = " "
 vim.o.number = true
 vim.o.relativenumber = true
@@ -155,7 +165,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end
 
 		if client and client:supports_method("textDocument/completion") then
-			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = false })
+			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
 		end
 	end,
 })
@@ -186,3 +196,6 @@ vim.keymap.set("n", "<leader>z", function()
 end)
 vim.keymap.set("n", "gd", vim.lsp.buf.definition)
 vim.keymap.set("n", "gD", vim.lsp.buf.declaration)
+vim.keymap.set("i", "<C-space>", function()
+	vim.lsp.completion.get()
+end)
