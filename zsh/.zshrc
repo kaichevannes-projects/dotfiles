@@ -133,6 +133,23 @@ alias v='vim .'
 alias ls="eza"
 alias tshb="tsh --proxy=yellow-surf.beams.sh"
 
+# Connect to the only Beam, or create one from the dev Phase when none exist.
+beam() {
+  local id
+  id=$(tshb beams ls --format json | jq -er '
+    if length == 0 then "CREATE"
+    elif length == 1 then .[0].id
+    else error("Expected at most one beam")
+    end
+  ') || return
+
+  if [ "$id" = "CREATE" ]; then
+    tsh --proxy=yellow-surf.beams.sh phase edit dev
+  else
+    tshb beams ssh "$id"
+  fi
+}
+
 export EDITOR=nvim
 export VISUAL=nvim
 
