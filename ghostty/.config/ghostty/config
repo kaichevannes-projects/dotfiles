@@ -6,5 +6,8 @@ font-size = 28
 background-opacity = 0.95
 background-blur = true
 
+# Keep inactive split panes nearly as bright as the focused pane.
+unfocused-split-opacity = 0.95
+
 confirm-close-surface = true
 term = xterm-256color
