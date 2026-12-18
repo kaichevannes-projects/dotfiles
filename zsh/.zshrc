@@ -131,6 +131,7 @@ alias vim='nvim'
 alias lg='lazygit'
 alias v='vim .'
 alias ls="eza"
+alias tshb="tsh --proxy=yellow-surf.beams.sh"
 
 export EDITOR=nvim
 export VISUAL=nvim
